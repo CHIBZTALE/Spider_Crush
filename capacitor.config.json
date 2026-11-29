@@ -1,0 +1,10 @@
+{
+  "appId": "com.cjsfamily.spidercrush",
+  "appName": "Spider Crush",
+  "webDir": "www",
+  "backgroundColor": "#12052a",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

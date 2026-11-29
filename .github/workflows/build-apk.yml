@@ -46,6 +46,15 @@ jobs:
       - name: Generate icons and splash screens
         run: npx capacitor-assets generate --android
 
+      - name: Install Spider Crush launcher icon
+        run: |
+          R=android/app/src/main/res
+          rm -f $R/drawable-v24/ic_launcher_foreground.xml $R/drawable-anydpi-v24/ic_launcher_foreground.xml $R/drawable/ic_launcher_background.xml
+          rm -f $R/mipmap-*/ic_launcher*.png $R/mipmap-anydpi-v26/ic_launcher*.xml
+          cp -r resources/icons/. $R/
+          grep -rl "ic_launcher_background" $R/values | grep -v ic_launcher_background.xml | xargs -r sed -i '/ic_launcher_background/d'
+          find $R -name 'ic_launcher*' | sort
+
       - name: Sync web assets
         run: npx cap sync android
 

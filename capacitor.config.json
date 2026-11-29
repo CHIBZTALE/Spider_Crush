@@ -6,5 +6,11 @@
   "android": {
     "allowMixedContent": false,
     "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_spider",
+      "iconColor": "#7B2FD0"
+    }
   }
 }

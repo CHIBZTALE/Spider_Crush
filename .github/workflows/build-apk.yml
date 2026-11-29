@@ -29,6 +29,20 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Add notification permissions and icon
+        run: |
+          python3 - <<'PY'
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          perms = ["android.permission.POST_NOTIFICATIONS", "android.permission.VIBRATE", "android.permission.RECEIVE_BOOT_COMPLETED"]
+          add = "".join('    <uses-permission android:name="%s" />\n' % x for x in perms if x not in s)
+          s = s.replace("<application", add + "    <application", 1) if add else s
+          open(p, "w").write(s)
+          PY
+          mkdir -p android/app/src/main/res/drawable
+          cp resources/ic_stat_spider.xml android/app/src/main/res/drawable/ic_stat_spider.xml
+          cat android/app/src/main/AndroidManifest.xml
+
       - name: Generate icons and splash screens
         run: npx capacitor-assets generate --android
 

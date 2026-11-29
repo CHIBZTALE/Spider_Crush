@@ -138,7 +138,7 @@ const mkc=w=>{const c=document.createElement('canvas');c.width=c.height=w;return
 
 let ch=[],shots=[],parts=[],txts=[],fl=[];
 const S={state:'splash',score:0,wave:1,spawned:0,total:0,cleared:0,ncol:4,v:30,combo:0,fz:0,slow:0,rw:0,shake:0,cur:null,nxt:null,aim:1.57,recoil:0,t:0,cd:0,cl:[],wait:0,pend:0,acc:0,exo:.3,eno:0,dying:0};
-const SV={user:null,coins:0,best:0,bw:1,lvl:1,plays:0,stars:{},set:{mus:.5,snd:.8,vib:1,aim:1,diff:1,gfx:0,shk:1},daily:'',streak:0,inv:{b:3,l:2,f:1,a:2},saved:0},KEY='spidercrush_v2';
+const SV={user:null,coins:0,best:0,bw:1,lvl:1,plays:0,stars:{},set:{mus:.5,snd:.8,vib:1,aim:1,diff:1,gfx:0,shk:1,ntf:1},daily:'',streak:0,inv:{b:3,l:2,f:1,a:2},saved:0},KEY='spidercrush_v2';
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function getReg(){return rd(KEY+':list')||[]}function setReg(a){wr(KEY+':list',a)}
@@ -147,7 +147,7 @@ function load(){let sid=null;try{sid=localStorage.getItem(KEY+':session')}catch(
 function save(){SV.saved=Date.now();const d={...SV};delete d.user;if(SV.user){wr(KEY+':'+SV.user.id,d);try{localStorage.setItem(KEY+':session',SV.user.id)}catch(e){}}else{wr(KEY,d);try{localStorage.removeItem(KEY+':session')}catch(e){}}}
 let MG,NB;
 function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.9;const cp=AC.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=4;MG.connect(cp);cp.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
-function tone(f,d,ty='sine',v=.1,sl=0,t0=0,att=.004){const vol=SV.set.snd*v*1.2;if(vol<.002)return;try{const a=ac(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t0;o.type=ty;o.frequency.setValueAtTime(f,n);if(sl)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*sl),n+d);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(vol,n+att);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(MG);o.start(n);o.stop(n+d+.03)}catch(e){}}
+function tone(f,d,ty='sine',v=.1,sl=0,t0=0,att=.004){if(BG)return;const vol=SV.set.snd*v*1.2;if(vol<.002)return;try{const a=ac(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t0;o.type=ty;o.frequency.setValueAtTime(f,n);if(sl)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*sl),n+d);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(vol,n+att);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(MG);o.start(n);o.stop(n+d+.03)}catch(e){}}
 function noise(d,v,f,t0=0,ty='bandpass',sl=0){const vol=SV.set.snd*v*1.2;if(vol<.002)return;try{const a=ac(),n=a.currentTime+t0;if(!NB){NB=a.createBuffer(1,a.sampleRate,a.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=NB;fl.type=ty;fl.frequency.setValueAtTime(f,n);if(sl)fl.frequency.exponentialRampToValueAtTime(Math.max(40,f*sl),n+d);g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);s.connect(fl);fl.connect(g);g.connect(MG);s.start(n,Math.random()*.5);s.stop(n+d+.03)}catch(e){}}
 const snd=(f,d=.1,ty='sine',v=.08,sl=0)=>tone(f,d,ty,v,sl);let lcK=0;
 const sfx={shoot(){tone(680,.09,'triangle',.07,.5);noise(.06,.05,2800,0,'highpass')},
@@ -171,7 +171,7 @@ const AUD={"Main_Menu": "SUQzBAAAAAAGb1RJVDIAAAAVAAADSnVuZ2xlIFB1enpsZSBRdWVzdAB
 function b2u(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}
 function unlock(){if(unlocked)return;unlocked=true;try{ac()}catch(e){}try{const m=b2u(AUD.Main_Menu),g=SAME?m:b2u(AUD.Gameplay_background_music);AU.menu=new Audio(m);AU.play=new Audio(g);for(const k in AU){AU[k].loop=true;AU[k].volume=0}}catch(e){unlocked=false}}
 ['pointerdown','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
-function musTick(dt){if(!unlocked)return;const w=(S.state==='splash'||S.state==='menu')?'menu':'play',v=Math.min(1,SV.set.mus*.9*((S.state==='over'||S.state==='win'||S.state==='pause')?.55:1));
+var BG=false;function musTick(dt){if(!unlocked||BG)return;const w=(S.state==='splash'||S.state==='menu')?'menu':'play',v=Math.min(1,SV.set.mus*.9*((S.state==='over'||S.state==='win'||S.state==='pause')?.55:1));
  for(const k in AU){const a=AU[k],tg=k===w?v:0;if(k===w&&a.paused){if(k==='play'&&SAME&&!a._s){try{a.currentTime=45}catch(e){}a._s=1}a.play().catch(()=>{})}a.volume=Math.max(0,Math.min(1,a.volume+(tg-a.volume)*Math.min(1,dt*3)));if(k!==w&&!a.paused&&a.volume<.02)a.pause()}}
 function vib(){try{if(SV.set.vib&&navigator.vibrate)navigator.vibrate(18)}catch(e){}}
 const nrm=(x,y)=>{const l=Math.hypot(x,y)||1;return[x/l,y/l]};
@@ -386,7 +386,7 @@ $('md').onclick=()=>{const t=new Date().toDateString();if(SV.daily===t)toast('Al
 document.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(x)$(x.dataset.x).classList.add('hide')});
 setTimeout(()=>{if(S.state==='splash')goMenu()},3300);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const DEF=()=>({coins:0,best:0,bw:1,lvl:1,plays:0,stars:{},daily:'',streak:0,inv:{b:3,l:2,f:1,a:2},set:{mus:.5,snd:.8,vib:1,aim:1,diff:1,gfx:0,shk:1}});
+const DEF=()=>({coins:0,best:0,bw:1,lvl:1,plays:0,stars:{},daily:'',streak:0,inv:{b:3,l:2,f:1,a:2},set:{mus:.5,snd:.8,vib:1,aim:1,diff:1,gfx:0,shk:1,ntf:1}});
 function applyData(d){const u=SV.user;Object.assign(SV,DEF(),d||{});SV.set=Object.assign(DEF().set,SV.set);SV.inv=Object.assign(DEF().inv,SV.inv);SV.stars=Object.assign({},SV.stars);SV.user=u}
 function mergeData(d){if(!d)return;SV.best=Math.max(SV.best,d.best||0);SV.coins=Math.max(SV.coins,d.coins||0);SV.bw=Math.max(SV.bw,d.bw||1);SV.lvl=Math.max(SV.lvl,d.lvl||1);SV.plays=Math.max(SV.plays||0,d.plays||0);for(const k in(d.inv||{}))SV.inv[k]=Math.max(SV.inv[k]||0,d.inv[k]);SV.streak=Math.max(SV.streak||0,d.streak||0);if(d.daily)SV.daily=d.daily;for(const k in(d.stars||{}))SV.stars[k]=Math.max(SV.stars[k]||0,d.stars[k])}
 async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return'x'+h}}
@@ -415,12 +415,13 @@ function renderSet(){const u=SV.user,s=SV.set,reg=getReg().filter(a=>!u||a.id!==
  else acc='<small>Playing as guest. Sign in to keep your progress, coins and power-ups safe and bring them back any time.</small>'+['Gmail','Facebook','Instagram','Email'].map(p=>'<button class="pv '+p+'" data-a="in:'+p+'">'+IC[p]+'<span>'+(p==='Email'?'Sign in with Email':'Continue with '+p)+'</span></button>').join('')+others('Welcome back? Tap your account')+'<button class="btn ghost" data-a="restore">Restore from backup code</button>';
  $('sb').innerHTML='<h3>Account</h3><div class="card">'+acc+'</div>'+
  '<h3>Audio</h3><div class="card"><label>Music '+rg('mus')+'</label><label>Sound effects '+rg('snd')+'</label><label>Vibration '+seg('vib',['Off','On'])+'</label></div>'+
+ '<h3>Notifications</h3><div class="card"><label>Reminders '+'<span>'+['Off','On'].map((n,i)=>'<button class="sg'+((s.ntf!==0?1:0)==i?' on':'')+'" data-a="set:ntf:'+i+'">'+n+'</button>').join('')+'</span>'+'</label><small>Get notified when your daily reward is ready, when your streak is about to end, and when the spiders miss you.</small></div>'+
  '<h3>Gameplay</h3><div class="card"><label>Difficulty '+seg('diff',['Easy','Normal','Hard'])+'</label><label>Aim guide '+seg('aim',['Off','On'])+'</label><label>Screen shake '+seg('shk',['Off','Normal','Strong'])+'</label><label>Graphics '+seg('gfx',['Auto','High','Low'])+'</label><button class="btn ghost" data-a="reset">Reset progress</button></div>'+
  '<h3>About the game</h3><div class="card"><div class="lgw"><img class="ic" src="'+IMG.icon+'" alt=""><img class="lgo" src="'+IMG.logo+'" alt="Spider Crush"></div><div class="tag">A game by Cj’s Family</div><small>Tap to shoot marbles from the spider. Match 3 or more to pop them before the chain reaches the skull. Tap the spider to swap marbles. Every level has several waves, and each level you clear opens a new jungle world with a new look and a faster chain.<br><br><b>Special balls:</b> Bomb blasts nearby marbles, Freeze stops the chain, Slow Mode slows it, Rewind pushes it back, the rainbow Wild marble matches any color, and the Accuracy marble gives you a precision aiming guide that shows exactly where your shot lands. They roll inside the chain too. Hit one to set it off, or clear a match that includes it.</small></div>'+
  '<h3>About the creator</h3><div class="card"><img class="fam" src="'+IMG.fam+'" alt="Ohizu Chibuike Paschal and family"><div class="cname">Ohizu Chibuike Paschal</div><div class="crole">Creator · Game Designer · Cj’s Family</div><small class="bio">Ohizu Chibuike Paschal is the creator of Spider Crush and the visionary behind Cj’s Family. It began with a simple dream: build a game that feels truly alive, with glossy marbles that roll and bounce, a spider you cannot help but love, and jungle worlds that turn every level into a new adventure.<br><br>Every color, every sound and every little detail you see here began as his idea, shaped with imagination, patience and a passion for bringing people together through play.<br><br>To him, Spider Crush is more than a game. It is a gift to everyone who plays it, and a promise that the best adventures are still ahead. Thank you for being part of the journey.</small></div>'+
  '<h3>Credits</h3><div class="card"><small>Created and designed by Ohizu Chibuike Paschal (Cj’s Family)<br>Music: “Jungle Puzzle Quest” by okoncynthia3<br>Built with Claude by Anthropic</small></div>'}
 $('sb').addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,x=a.split(':');
- if(x[0]==='set'){SV.set[x[1]]=+x[2];save();if(x[1]==='gfx')applyGfx();renderSet()}else if(x[0]==='in')openSign(x[1]);
+ if(x[0]==='set'){SV.set[x[1]]=+x[2];save();if(x[1]==='ntf'&&window.NT)NT.toggle();if(x[1]==='gfx')applyGfx();renderSet()}else if(x[0]==='in')openSign(x[1]);
  else if(x[0]==='sw'){const ac=getReg().find(z=>z.id===a.slice(3));if(ac)openSign(ac.prov,ac.email)}
  else if(a==='sync'){save();toast('Progress saved to '+SV.user.name);renderSet()}
  else if(a==='name'){const v=$('nm').value.trim();if(v){SV.user.name=v.slice(0,24);updReg();save();menuStat();renderSet();toast('Name updated')}else toast('Name cannot be empty')}
@@ -449,4 +450,39 @@ setInterval(()=>{const e=$('svt');if(e&&!$('set').classList.contains('hide'))e.t
 $('bgl').style.backgroundImage='url('+IMG.bg+')';$('mi').style.backgroundImage=$('si').style.backgroundImage='url('+IMG.mn+')';
 $('pillimg').src=IMG.pill;$('cryimg').src=IMG.sad;$('mp').src=IMG.play;$('barimg').src=IMG.bar;for(let i=0;i<4;i++)$('hb'+i).src=IMG['hb'+i];
 let rzT=0,rzW=0,rzH=0;load();applyGfx();build();fit();inited=true;rzW=stage.clientWidth;rzH=stage.clientHeight;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(stage.clientWidth!==rzW||stage.clientHeight!==rzH){rzW=stage.clientWidth;rzH=stage.clientHeight;fit()}},180)});hud();requestAnimationFrame(frame);
+/* ---- App lifecycle: silence everything when minimized + local notifications ---- */
+(function(){
+const CAP=window.Capacitor,P=n=>{try{return CAP&&CAP.Plugins&&CAP.Plugins[n]}catch(e){return null}},native=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform());
+function toBg(){if(BG)return;BG=true;
+ try{for(const k in AU){try{AU[k].pause()}catch(e){}}}catch(e){}
+ try{if(AC&&AC.state==='running')AC.suspend()}catch(e){}
+ try{if(S.state==='play'){S.state='pause';$('pause').classList.remove('hide')}}catch(e){}
+ try{save()}catch(e){}
+ NT.schedule()}
+function toFg(){if(!BG)return;BG=false;
+ try{if(AC&&AC.state==='suspended')AC.resume()}catch(e){}
+ NT.cancel()}
+document.addEventListener('visibilitychange',()=>{document.hidden?toBg():toFg()});
+addEventListener('pagehide',toBg);addEventListener('pageshow',()=>{if(!document.hidden)toFg()});
+(function bind(n){const A=P('App');if(A&&A.addListener){A.addListener('appStateChange',s=>{s.isActive?toFg():toBg()});A.addListener('pause',toBg);A.addListener('resume',toFg)}else if(n<20)setTimeout(()=>bind(n+1),250)})(0);
+
+const on=()=>(SV.set&&SV.set.ntf)!==0;
+const NT=window.NT={ready:false,
+ async perm(ask){const L=P('LocalNotifications');if(!native||!L)return false;try{let r=await L.checkPermissions();if(r.display==='granted')return true;if(!ask||r.display==='denied'&&false)return false;r=await L.requestPermissions();return r.display==='granted'}catch(e){return false}},
+ async init(){const L=P('LocalNotifications');if(!native||!L||this.ready)return;try{await L.createChannel({id:'spider',name:'Spider Crush',description:'Daily rewards, streaks and reminders',importance:4,visibility:1,vibration:true})}catch(e){}this.ready=true},
+ async toggle(){if(on()){await this.init();const ok=await this.perm(true);if(!ok&&native)toast('Allow notifications in your phone settings to get reminders')}else this.cancel()},
+ async cancel(){const L=P('LocalNotifications');if(!native||!L)return;try{const p=await L.getPending();if(p.notifications&&p.notifications.length)await L.cancel({notifications:p.notifications.map(n=>({id:n.id}))})}catch(e){}},
+ async schedule(){const L=P('LocalNotifications');if(!native||!L||!on())return;try{if(!(await this.perm(false)))return;await this.init();await this.cancel();
+  const now=new Date(),t=now.toDateString(),claimed=SV.daily===t,st=SV.streak||0,at=(d,h)=>{const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,h,0,0);return x},list=[];
+  const soon=new Date(now.getTime()+3*36e5);
+  list.push(claimed?{id:101,title:'🎁 Daily reward is ready!',body:st>1?'Claim today’s coins and a free power-up. Keep your '+st+'-day streak going!':'Claim your coins and a free power-up in Spider Crush.',at:at(1,9)}
+                   :{id:101,title:'🎁 Your daily reward is waiting!',body:'Open Spider Crush to claim coins and a free power-up.',at:soon});
+  if(st>=2)list.push({id:102,title:'🔥 Your '+st+'-day streak ends tonight!',body:'Claim your daily reward before midnight to keep it alive.',at:claimed?at(1,20):at(0,20).getTime()>now.getTime()+6e4?at(0,20):at(1,20)});
+  list.push({id:103,title:'🕷️ The spiders miss you!',body:'The chain is creeping closer. Come back and crush some marbles!',at:new Date(now.getTime()+3*864e5)});
+  list.push({id:104,title:'🕷️ New jungle worlds are waiting',body:'Your progress is saved. Jump back in and beat your best score!',at:new Date(now.getTime()+7*864e5)});
+  await L.schedule({notifications:list.filter(n=>n.at.getTime()>now.getTime()+3e4).map(n=>({id:n.id,title:n.title,body:n.body,channelId:'spider',smallIcon:'ic_stat_spider',schedule:{at:n.at,allowWhileIdle:true}}))})}catch(e){}}
+};
+// ask for permission the first time the player taps anything (not during the splash)
+let asked=false;const first=()=>{if(asked)return;asked=true;removeEventListener('pointerup',first,true);setTimeout(()=>{if(on()){NT.init();NT.perm(true)}},1200)};addEventListener('pointerup',first,true);
+})();
 </script></body></html>

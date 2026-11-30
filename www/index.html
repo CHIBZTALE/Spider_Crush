@@ -22,7 +22,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #menu,#splash{position:absolute;inset:0;background:#1c0a3f;overflow:hidden}
 #mi,#si{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background-size:100% 100%}
 .hs{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#mst{position:absolute;left:50%;top:2.5%;transform:translateX(-50%);font-weight:900;font-size:14px;white-space:nowrap;text-shadow:0 2px 0 #4a1190,0 0 8px #000;background:rgba(30,8,70,.7);border:2px solid #ffc94d;border-radius:99px;padding:5px 16px}
+#mst{position:absolute;right:10px;left:auto;top:calc(12px + env(safe-area-inset-top,0px));transform:none;max-width:calc(100% - 128px);overflow:hidden;text-overflow:ellipsis;font-weight:900;font-size:12px;white-space:nowrap;text-shadow:0 2px 0 #4a1190,0 0 8px #000;background:rgba(30,8,70,.7);border:2px solid #ffc94d;border-radius:99px;padding:6px 12px}
 #cov{position:absolute;left:0;right:0;top:57%;bottom:0;background:linear-gradient(#1c0a3f00,#1c0a3f 14%)}
 #cr{position:absolute;left:50%;top:64%;transform:translateX(-50%);text-align:center;width:100%}
 #cr p{margin:0;font-weight:900;font-size:clamp(18px,5.4vw,30px);color:#ffe9a8;text-shadow:0 3px 0 #4a1190,0 0 14px #ff5fb8}
@@ -150,6 +150,17 @@ input[type=text],input[type=email],input[type=password],textarea{font:inherit;fo
 .stars u.on{background:linear-gradient(#fff6c0,#ffd36b 50%,#e8a21a);animation:hb 1.2s ease-in-out infinite}
 .stars u.on:nth-child(2){animation-delay:.15s}.stars u.on:nth-child(3){animation-delay:.3s}
 .stars u.on.pop{animation:starpop .5s cubic-bezier(.2,1.8,.4,1),hb 1.2s ease-in-out .5s infinite}
+#pchip.in{padding:3px;gap:0}#pchip.in .avs{width:40px;height:40px}
+#vc{display:flex;gap:8px;justify-content:center;margin:12px 0}
+#vc input{width:44px;height:54px;text-align:center;font-size:24px;font-weight:900;border-radius:12px;border:2px solid #ffc94d;background:rgba(30,8,70,.85);color:#fff;padding:0;box-sizing:border-box}
+#vc input:focus{outline:none;border-color:#ff5fb8;box-shadow:0 0 10px #ff5fb8}
+#vc.bad{animation:shk .35s}#vc input.bad{border-color:#ff4d6d}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+#sgs{min-height:20px;text-align:center;font-size:13px;margin:4px 0}#sgs.bad{color:#ff8fa3}#sgs.ok{color:#9dffb0}
+#sg3{text-align:center}#sg3 .okav{width:92px;height:92px;margin:6px auto 4px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 0 22px rgba(120,255,160,.75)}
+#sg3 .okav img,#sg3 .okav span{width:100%;height:100%;display:flex;align-items:center;justify-content:center;object-fit:cover;font-size:40px}
+#sg3 .okc{width:32px;height:32px;margin:-22px auto 6px;position:relative;left:34px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;border:2px solid #fff;animation:starpop .6s}
+#sg3 h3{margin:8px 0 14px;font-size:17px;line-height:1.3}
 /* update popup */
 #updb ul{margin:0 0 6px;padding-left:20px}#updb li{margin:7px 0;font-size:14px;line-height:1.35}
 .hide{display:none!important}
@@ -164,7 +175,11 @@ input[type=text],input[type=email],input[type=password],textarea{font:inherit;fo
 <div id="ov" class="hide"><div id="pnl"><img id="pimg" alt=""><div id="cry" style="display:none"><img id="cryimg" alt=""><i class="l"></i><i class="l d2"></i><i class="r"></i><i class="r d2"></i></div><span id="pt"></span><i class="sd" id="s1" style="left:26.6%;top:17.4%"></i><i class="sd" id="s2" style="left:49.4%;top:12.8%"></i><i class="sd" id="s3" style="left:71.4%;top:17.4%"></i><i class="ws" id="g1" style="left:16.9%;top:7.4%"></i><i class="ws" id="g2" style="left:39%;top:3.1%"></i><i class="ws" id="g3" style="left:61.1%;top:7.4%"></i><i class="hs" id="h1"></i><i class="hs" id="h2"></i></div></div>
 <div id="pause" class="mod hide"><div class="sheet" style="width:min(80vw,320px)"><div class="hd"><b>Paused</b></div><div class="bd"><button class="btn" id="pr">Resume</button><button class="btn ghost" id="prs">Restart level</button><button class="btn ghost" id="pl">Level select</button><button class="btn ghost" id="ps">Settings</button><button class="btn ghost" id="pq">Quit to menu</button></div></div></div>
 <div id="set" class="mod hide"><div class="sheet"><div class="hd"><b>Settings</b><button class="x" data-x="set">✕</button></div><div class="bd" id="sb"></div></div></div>
-<div id="sign" class="mod hide" style="z-index:40"><div class="sheet"><div class="hd"><b id="sgt">Sign in</b><button class="x" data-x="sign">✕</button></div><div class="bd"><input id="sn" type="text" placeholder="Your name (new accounts)" maxlength="24"><input id="se" type="email" placeholder="Email address" maxlength="60"><div id="spw"><input id="sp" type="password" placeholder="Password (min 4 characters)" maxlength="40" style="width:100%;box-sizing:border-box"></div><button class="btn" id="sgo">Continue</button><small>New email? We create your account. Existing account? Enter your password. Progress is saved to this account on this device. Use Backup code to move it to another device.</small></div></div></div>
+<div id="sign" class="mod hide" style="z-index:40"><div class="sheet"><div class="hd"><b id="sgt">Sign in</b><button class="x" data-x="sign">✕</button></div><div class="bd">
+<div id="sg1"><input id="sn" type="text" placeholder="Display name (optional)" maxlength="24"><input id="se" type="email" placeholder="Email address" maxlength="60" autocomplete="email"><button class="btn" id="sgo">Send verification code</button><small>We email a 6-digit code to confirm the account is really yours. Your progress is saved to this account.</small></div>
+<div id="sg2" class="hide"><small style="display:block;text-align:center">Enter the 6-digit code we sent to<br><b id="sgem"></b></small><div id="vc"><input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code"><input inputmode="numeric" pattern="[0-9]*" maxlength="1"><input inputmode="numeric" pattern="[0-9]*" maxlength="1"><input inputmode="numeric" pattern="[0-9]*" maxlength="1"><input inputmode="numeric" pattern="[0-9]*" maxlength="1"><input inputmode="numeric" pattern="[0-9]*" maxlength="1"></div><div id="sgs"></div><button class="btn" id="sgv">Verify</button><div class="two"><button class="btn ghost" id="sgr">Resend code</button><button class="btn ghost" id="sgb">Change email</button></div></div>
+<div id="sg3" class="hide"><div class="okav" id="okav"></div><div class="okc">✓</div><h3>Thanks for verifying your account and having fun with Spider Crush!</h3><button class="btn" id="sgd">Let’s play</button></div>
+</div></div></div>
 <div id="shop" class="mod hide"><div class="sheet"><div class="hd"><b>Shop</b><button class="x" data-x="shop">✕</button></div><div class="bd" id="shb"></div></div></div>
 <div id="bk" class="mod hide" style="z-index:45"><div class="sheet"><div class="hd"><b id="bkt">Backup</b><button class="x" data-x="bk">✕</button></div><div class="bd"><textarea id="bkx" rows="5"></textarea><div class="two"><button class="btn" id="bkc">Copy code</button><button class="btn" id="bkr">Restore</button></div><small id="bkh"></small></div></div></div>
 <div id="lad" class="mod hide"><div class="sheet" style="height:86%"><div class="hd"><b id="ladh">Levels</b><button class="x" data-x="lad">✕</button></div><div class="bd" id="ladb" style="padding:0 0 20px"></div></div></div>
@@ -191,7 +206,7 @@ const mkc=w=>{const c=document.createElement('canvas');c.width=c.height=w;return
 let ch=[],shots=[],parts=[],txts=[],fl=[];
 const S={state:'splash',tm:0,ls:0,adv:0,score:0,wave:1,spawned:0,total:0,cleared:0,ncol:4,v:30,combo:0,fz:0,slow:0,rw:0,shake:0,cur:null,nxt:null,aim:1.57,recoil:0,t:0,cd:0,cl:[],wait:0,pend:0,acc:0,exo:.3,eno:0,dying:0};
 const SV={user:null,coins:0,best:0,bw:1,lvl:1,plays:0,stars:{},set:{mus:.5,snd:.8,vib:1,aim:1,diff:1,gfx:0,shk:1,ntf:1},daily:'',streak:0,inv:{b:3,l:2,f:1,a:2},saved:0},KEY='spidercrush_v2';
-const APP_VER='1.1.0',APP_BUILD=2,UPD_URL='https://raw.githubusercontent.com/CHIBZTALE/Spider_Crush/main/update.json',STORE_URL='https://github.com/CHIBZTALE/Spider_Crush/releases/latest';
+const APP_VER='1.2.0',APP_BUILD=3,UPD_URL='https://raw.githubusercontent.com/CHIBZTALE/Spider_Crush/main/update.json',STORE_URL='https://github.com/CHIBZTALE/Spider_Crush/releases/latest';
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function getReg(){return rd(KEY+':list')||[]}function setReg(a){wr(KEY+':list',a)}
@@ -279,10 +294,10 @@ function txt(s,col,y,sc){txts.push({x:CX,y:y||800,s,life:1.5,col:col||'#fff',sc:
 function ammo(){const cs=[...new Set(ch.map(b=>b.c))];const c=cs.length?cs[Math.random()*cs.length|0]:Math.random()*S.ncol|0;let sp=0;if(S.wave>1&&Math.random()<.14)sp='bfsrwa'[Math.random()*6|0];return{c,sp}}
 const wtotal=w=>Math.min(90,12+S.wave*3+w*6);
 function startLevel(){$('ov').classList.add('hide');S.acc=0;S.base=S.score;S.maxdg=0;S.w=1;S.nw=3;S.lvlTotal=0;for(let i=1;i<=S.nw;i++)S.lvlTotal+=wtotal(i);S.cleared=0;S.tm=0;S.ls=0;S.tg=starTargets();applyTheme();txt('LEVEL '+S.wave,'#ffe14a',400,2.6);txt(theme(S.wave).n,'#ffffff',455,1.5);beginWave()}
-function beginWave(){ch=[];shots=[];S.spawned=0;S.total=wtotal(S.w);S.ncol=Math.min(6,3+Math.ceil(S.wave/1.5)+(S.w>1?1:0));S.v=Math.min(140,54+S.wave*3.8+S.w*4.5)*[.8,1,1.3][SV.set.diff];S.fz=S.slow=S.rw=0;S.cl=[];S.combo=0;S.wait=0;S.cur=ammo();S.nxt=ammo();S.state='play';hud();if(S.w>1)txt('WAVE '+S.w+' / '+S.nw,'#ffe14a',520,2.2)}
+function beginWave(){ch=[];shots=[];S.spawned=0;S.total=wtotal(S.w);S.ncol=Math.min(6,3+Math.ceil(S.wave/1.5)+(S.w>1?1:0));S.v=Math.min(140,54+S.wave*3.8+S.w*4.5)*[.8,1,1.3][SV.set.diff];S.fz=S.slow=S.rw=0;S.cl=[];S.combo=0;S.wait=0;S.cur=ammo();S.nxt=ammo();S.state='play';S.ls=S.w-1;if(S.w>1)sfx.tier(S.ls);hud();if(S.w>1)txt('WAVE '+S.w+' / '+S.nw,'#ffe14a',520,2.2)}
 function startRun(){S.score=0;S.dying=0;SV.plays=(SV.plays||0)+1;hideAll();goLevel(Math.max(1,SV.lvl||1))}
 function hideAll(){for(const id of['ov','menu','splash','pause','set','sign','shop','lad','bk'])$(id).classList.add('hide')}
-function menuStat(){chipUpd();$('mst').textContent='Level '+(SV.lvl||1)+'   ★ Best '+SV.best+'   ● '+SV.coins+' coins'+(SV.user?'   ✓ '+SV.user.name:'')}
+function menuStat(){chipUpd();$('mst').textContent='Level '+(SV.lvl||1)+'   ★ Best '+SV.best+'   ● '+SV.coins+' coins'}
 function goMenu(){S.state='menu';ch=[];shots=[];fl=[];hideAll();$('menu').classList.remove('hide');menuStat();hud();setTimeout(()=>{try{updShowQ()}catch(e){}},700)}
 const PMAX=()=>Q?170:70;
 function burst(x,y,col,n,big){const q=Q?1:.45,m=Math.ceil(n*q);for(let i=0;i<m;i++){const a=Math.random()*6.283,v=100+Math.random()*(big?460:340);parts.push({k:0,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,life:.45+Math.random()*.5,c:col,r:2.5+Math.random()*4.5})}
@@ -310,11 +325,11 @@ function land(s,h){const b=ch[h],A=pos(b.d+D/2),B=pos(b.d-D/2),ah=Math.hypot(s.x
  const[a,z]=run(i);if(z-a>=2){S.combo=1;kill(a,z)}else sfx.land();
  if(b.pu){const bi=ch.indexOf(b);if(bi>=0){ch.splice(bi,1);const p=pos(b.d);burst(p[0],p[1],COLS[b.c],12);if(bi>0&&ch[bi])S.cl.push(ch[bi]);eff(b.pu,b.d)}}}
 function fire(){if(S.cd>0||!S.cur)return;const a=S.aim,m=118;shots.push({x:CX+Math.cos(a)*m,y:CY+Math.sin(a)*m,vx:Math.cos(a)*2300,vy:Math.sin(a)*2300,c:S.cur.c,sp:S.cur.sp,ang:0});if(S.cur.sp==='a'){S.acc=8;txt('ACCURACY ON','#7af0ff',800,1.6);sfx.wild()}else if(S.acc>0){S.acc--;if(!S.acc)txt('Accuracy ended','#ffffff',800,1.3)}S.cur=S.nxt;S.nxt=ammo();S.recoil=1;S.cd=.12;sfx.shoot()}
-function end(){S.state='over';if(S.score>SV.best)SV.best=S.score;save();hud();$('pimg').src=IMG.go;panel([[28.7,83.5,'retry'],[69.3,83.5,'quit']],'l','Score '+S.score+'  ·  Level '+S.wave+'  Wave '+(S.w||1),0)}
+function end(){if(S.w>=2){win(S.w);return}S.state='over';if(S.score>SV.best)SV.best=S.score;save();hud();$('pimg').src=IMG.go;panel([[28.7,83.5,'retry'],[69.3,83.5,'quit']],'l','Score '+S.score+'  ·  Level '+S.wave+'  Wave '+(S.w||1),0)}
 function panel(hs,cls,html,st){[$('h1'),$('h2')].forEach((e,i)=>{e.style.left=hs[i][0]+'%';e.style.top=hs[i][1]+'%';e.dataset.a=hs[i][2]});$('pt').className=cls;$('pt').innerHTML=html;for(let i=1;i<=3;i++)$('s'+i).style.display=cls==='w'?'block':'none';$('cry').style.display=cls==='l'?'block':'none';for(let i=1;i<=3;i++)$('g'+i).classList.remove('on');const p=$('pnl');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');$('ov').classList.remove('hide')}
-function win(){const T=S.tm,tg=S.tg||starTargets(),st=T<=tg.t3?3:T<=tg.t2?2:1,bn=50+S.wave*10+st*25,from=S.score;$('pimg').src=IMG.lc;SV.times=SV.times||{};SV.times[S.wave]=Math.min(SV.times[S.wave]||1e9,Math.round(T));S.score+=bn;SV.coins+=10+st*5;S.state='win';SV.lvl=Math.max(SV.lvl,S.wave+1);SV.bw=Math.max(SV.bw,SV.lvl);SV.stars[S.wave]=Math.max(SV.stars[S.wave]||0,st);if(S.score>SV.best)SV.best=S.score;if(S.wave%2===0)SV.inv['blf'[Math.random()*3|0]]++;save();hud();sfx.win();
+function win(fw){const T=S.tm,st=fw?fw-1:3,bn=50+S.wave*10+st*25,from=S.score;$('pimg').src=IMG.lc;SV.times=SV.times||{};SV.times[S.wave]=Math.min(SV.times[S.wave]||1e9,Math.round(T));S.score+=bn;SV.coins+=10+st*5;S.state='win';SV.lvl=Math.max(SV.lvl,S.wave+1);SV.bw=Math.max(SV.bw,SV.lvl);SV.stars[S.wave]=Math.max(SV.stars[S.wave]||0,st);if(S.score>SV.best)SV.best=S.score;if(S.wave%2===0)SV.inv['blf'[Math.random()*3|0]]++;save();hud();if(fw)sfx.star(0);else sfx.win();
  for(let i=0;i<10;i++)burst(Math.random()*LW,250+Math.random()*600,COLS[i%6],14,1);
- panel([[31,85.5,'home'],[67.5,85.5,'next']],'w','<small>Score</small><span id="scn">'+from+'</span><small>+'+bn+' bonus  ·  Next: '+theme(S.wave+1).n+'</small><small>⏱ '+fmtT(T)+'  ·  '+(st===3?'⚡ Lightning fast!':'Next star under '+fmtT(st===2?tg.t3:tg.t2))+'</small>',st);winFx(st,from,S.score);clearTimeout(S.nxT);S.nxT=setTimeout(()=>{if(S.state==='win')ladderAdvance(S.wave)},4800)}
+ panel([[31,85.5,'home'],[67.5,85.5,'next']],'w','<small>Score</small><span id="scn">'+from+'</span><small>+'+bn+' bonus  ·  Next: '+theme(S.wave+1).n+'</small><small>'+(fw?'Wave '+fw+' failed':'All 3 waves cleared!')+'  ·  ⏱ '+fmtT(T)+'</small>',st);winFx(st,from,S.score);clearTimeout(S.nxT);S.nxT=setTimeout(()=>{if(S.state==='win')ladderAdvance(S.wave)},4800)}
 const dgr=()=>ch.length?Math.max(0,Math.min(1,(ch[0].d-(L-480))/480)):0;
 function update(dt){S.recoil=Math.max(0,S.recoil-dt*6);S.shake=Math.max(0,S.shake-dt*40);S.cd-=dt;
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.life-=dt;if(p.life<=0){parts[i]=parts[parts.length-1];parts.pop();continue}if(p.k!==3){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.k===2?900:p.k===1?140:420)*dt;if(p.k===1)p.rot+=p.vr*dt}}
@@ -328,7 +343,7 @@ function update(dt){S.recoil=Math.max(0,S.recoil-dt*6);S.shake=Math.max(0,S.shak
  if(dg>.04)for(let i=0,n=Math.ceil(dg*(Q?4:2));i<n;i++)fl.push({x:E1[0]+(Math.random()-.5)*92,y:E1[1]+(Math.random()-.2)*46,vx:(Math.random()-.5)*34,vy:-70-Math.random()*90,life:.45+Math.random()*.45,r:7+Math.random()*10});
  if(S.state==='dying'){S.dying-=dt;if(S.dying<=0)end();return}
  if(S.state!=='play'){rollStep(dt,0);return}
- S.tm+=dt;liveStars(dt);S.fz=Math.max(0,S.fz-dt);S.slow=Math.max(0,S.slow-dt);S.rw=Math.max(0,S.rw-dt);
+ S.tm+=dt;S.fz=Math.max(0,S.fz-dt);S.slow=Math.max(0,S.slow-dt);S.rw=Math.max(0,S.rw-dt);
  if(S.wait>0){rollStep(dt,0);S.wait-=dt;if(S.wait<=0){S.w++;beginWave()}return}
  const cs=[...new Set(ch.map(b=>b.c))];if(cs.length)[S.cur,S.nxt].forEach(a=>{if(a.sp!=='w'&&!cs.includes(a.c))a.c=cs[Math.random()*cs.length|0]});
  if(spn&&!(S.rw>0)){const l=ch[ch.length-1];if(!l||l.d>=0){let c;for(let k=0;k<9;k++){c=Math.random()*S.ncol|0;const n=ch.length;if(!(n>1&&ch[n-1].c===c&&ch[n-2].c===c))break}const pu=(S.wave>=2&&S.spawned>3&&Math.random()<.07)?'bfsr'[Math.random()*4|0]:0;ch.push({d:l?l.d-D:0,c,pop:1,pu});S.spawned++}}
@@ -416,7 +431,7 @@ function ladderAdvance(from){
 $('lad').addEventListener('click',()=>{if(S.adv&&S.advGo)S.advGo()});
 
 /* ---- update info: what's new popup + update-available check (reads update.json from the repo) ---- */
-const NOTES=['🪜 After every win the level ladder climbs to your next level, then the game starts it for you','⭐ New speed stars: finish faster to earn up to 3 stars per level','🔥 The star bar glows icy, then burns, then blazes as your speed improves','🔊 Brand new, louder sound effects: shooting, rolling, freezing, blasts and more','🔔 You are now told when a new update is available'];
+const NOTES=['🪜 The level ladder climbs to your next level after every win','⭐ Stars come from waves: clear all 3 waves for 3 stars, fail wave 3 for 2 stars, fail wave 2 for 1 star','🔐 Real sign-in: a verification code is emailed to you and your own profile picture is used','👤 Cleaner top bar: only your picture shows when you are signed in','🔊 Louder, richer sound effects'];
 const newsHtml=a=>'<ul>'+a.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>';
 function showNews(){$('updt').textContent='What’s new · v'+APP_VER;$('updb').innerHTML=newsHtml(NOTES);$('updg').classList.add('hide');$('updo').textContent='Awesome!';S.updJ=null;$('upd').classList.remove('hide');try{sfx.upd()}catch(e){}}
 function showUpdate(j){S.updJ=j;$('updt').textContent='Update available · v'+esc(j.version||'');const n=Array.isArray(j.notes)&&j.notes.length?j.notes:[j.title||'A new version of Spider Crush is ready.'];$('updb').innerHTML=newsHtml(n);$('updg').classList.remove('hide');$('updo').textContent='Later';$('upd').classList.remove('hide');try{sfx.upd()}catch(e){}}
@@ -530,7 +545,7 @@ const IC={Gmail:'<svg viewBox="0 0 48 48" width="22" height="22"><path fill="#EA
 const idl=u=>u.prov==='Instagram'?'@'+u.email:u.email;
 const avc=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return'linear-gradient(hsl('+h+',85%,70%),hsl('+((h+50)%360)+',75%,45%))'};
 const avHtml=u=>u.avatar?'<img src="'+u.avatar+'" alt="">':'<span style="background:'+avc(u.id)+'">'+esc((u.name[0]||'?').toUpperCase())+'</span>';
-function chipUpd(){const c=$('pchip'),u=SV.user;c.innerHTML=u?'<span class="avs">'+avHtml(u)+'</span><b>'+esc(u.name)+'</b><i>'+IC[u.prov]+'</i>':'<b>Sign in</b>';c.classList.toggle('in',!!u)}
+function chipUpd(){const c=$('pchip'),u=SV.user;c.innerHTML=u?'<span class="avs">'+avHtml(u)+'</span>':'<b>Sign in</b>';c.classList.toggle('in',!!u)}
 $('pchip').onclick=()=>{sfx.ui();renderSet();$('set').classList.remove('hide')};
 function renderSet(){const u=SV.user,s=SV.set,reg=getReg().filter(a=>!u||a.id!==u.id),seg=(k,o)=>'<span>'+o.map((n,i)=>'<button class="sg'+(s[k]==i?' on':'')+'" data-a="set:'+k+':'+i+'">'+n+'</button>').join('')+'</span>',rg=k=>'<input type="range" min="0" max="1" step=".05" value="'+s[k]+'" data-r="'+k+'">',
  others=lbl=>reg.length?'<small>'+lbl+'</small>'+reg.map(a=>'<div class="row"><span style="flex:1;min-width:0"><b>'+esc(a.name)+'</b> <small>'+PN[a.prov]+'</small></span><button class="btn ghost" data-a="sw:'+esc(a.id)+'">'+(u?'Switch':'Sign in')+'</button></div>').join(''):'';let acc;
@@ -538,7 +553,7 @@ function renderSet(){const u=SV.user,s=SV.set,reg=getReg().filter(a=>!u||a.id!==
   '<div class="stats">'+sb('Best score',SV.best)+sb('Highest level',SV.bw)+sb('Coins',SV.coins)+sb('Games played',SV.plays||0)+'</div><small>● Auto-save is on. Last saved <span id="svt">'+new Date(SV.saved||Date.now()).toLocaleTimeString()+'</span></small>'+
   '<div class="two"><button class="btn" data-a="sync">Sync now</button><button class="btn ghost" data-a="name">Save name</button></div><div class="two"><button class="btn ghost" data-a="backup">Backup code</button><button class="btn ghost" data-a="restore">Restore</button></div>'+others('Other accounts on this device')+
   '<button class="btn ghost" data-a="out">Sign out</button><button class="pv" style="background:#7a1030;color:#fff" data-a="del">Delete account</button>';
- else acc='<small>Playing as guest. Sign in to keep your progress, coins and power-ups safe and bring them back any time.</small>'+['Gmail','Facebook','Instagram','Email'].map(p=>'<button class="pv '+p+'" data-a="in:'+p+'">'+IC[p]+'<span>'+(p==='Email'?'Sign in with Email':'Continue with '+p)+'</span></button>').join('')+others('Welcome back? Tap your account')+'<button class="btn ghost" data-a="restore">Restore from backup code</button>';
+ else acc='<small>Playing as guest. Sign in to keep your progress, coins and power-ups safe and bring them back any time.</small>'+['Gmail','Facebook','Email'].map(p=>'<button class="pv '+p+'" data-a="in:'+p+'">'+IC[p]+'<span>'+(p==='Email'?'Sign in with Email':'Continue with '+p)+'</span></button>').join('')+others('Welcome back? Tap your account')+'<button class="btn ghost" data-a="restore">Restore from backup code</button>';
  $('sb').innerHTML='<h3>Account</h3><div class="card">'+acc+'</div>'+
  '<h3>Audio</h3><div class="card"><label>Music '+rg('mus')+'</label><label>Sound effects '+rg('snd')+'</label><label>Vibration '+seg('vib',['Off','On'])+'</label></div>'+
  '<h3>Notifications</h3><div class="card"><label>Reminders '+'<span>'+['Off','On'].map((n,i)=>'<button class="sg'+((s.ntf!==0?1:0)==i?' on':'')+'" data-a="set:ntf:'+i+'">'+n+'</button>').join('')+'</span>'+'</label><small>Get notified when your daily reward is ready, when your streak is about to end, and when the spiders miss you.</small></div>'+
@@ -557,18 +572,60 @@ $('sb').addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!e
  else if(a==='reset'){if(el.dataset.c){applyData(DEF());save();menuStat();hud();toast('Progress reset');renderSet()}else{el.dataset.c=1;el.textContent='Tap again to confirm';setTimeout(renderSet,3000)}}});
 $('sb').addEventListener('input',e=>{const k=e.target.dataset.r;if(k){SV.set[k]=+e.target.value;save()}});
 $('sb').addEventListener('change',e=>{const f=e.target.id==='avf'&&e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const q=c.getContext('2d'),m=Math.min(im.width,im.height);q.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,96,96);SV.user.avatar=c.toDataURL('image/jpeg',.8);updReg();save();renderSet();toast('Photo updated')};im.src=fr.result};fr.readAsDataURL(f)});
-let sprov='Email';
+/* ---- real sign-in: provider login (Google/Facebook) or typed email, then a 6-digit code is emailed and checked ---- */
+const MAIL={service:'',template:'',key:''};   /* EmailJS values: see SETUP.md */
+const SOC={google:'',facebook:'',fbToken:''}; /* Google web client ID, Facebook app ID + client token: see SETUP.md */
+let sprov='Email',VR=null,vT=0,vP=null,socInit=false;
 const deriveName=s=>{const b=String(s).replace(/^@/,'').split('@')[0].replace(/[._\-+0-9]+/g,' ').trim();return b?b.replace(/\b\w/g,c=>c.toUpperCase()).slice(0,24):'Player'};
-function openSign(p,em){sprov=p;$('sgt').textContent=p==='Email'?'Sign in with Email':'Continue with '+p;$('se').type=p==='Instagram'||p==='Facebook'?'text':'email';$('se').placeholder=p==='Gmail'?'Gmail address (name@gmail.com)':p==='Facebook'?'Email or phone number':p==='Instagram'?'Instagram username':'Email address';$('se').value=em||'';$('sn').value='';$('sn').placeholder='Display name (optional)';$('sp').value='';$('spw').style.display=p==='Email'?'block':'none';$('sign').classList.remove('hide')}
-$('sgo').onclick=async()=>{const n0=$('sn').value.trim();let m=$('se').value.trim().toLowerCase();const pw=$('sp').value,em=/^\S+@\S+\.\S+$/;
- if(sprov==='Instagram'){m=m.replace(/^@/,'');if(!/^[a-z0-9._]{2,30}$/.test(m)){toast('Enter a valid Instagram username');return}}
- else if(sprov==='Facebook'){if(!(em.test(m)||/^\+?[\d\s-]{7,}$/.test(m))){toast('Enter your email or phone number');return}}
- else if(!em.test(m)){toast(sprov==='Gmail'?'Enter your Gmail address':'Please enter a valid email');return}
- if(sprov==='Email'&&pw.length<4){toast('Password needs at least 4 characters');return}
- const id=sprov+':'+m,h=sprov==='Email'?await hash(m+':'+pw):'',reg=getReg();let ac=reg.find(z=>z.id===id),isNew=false;
- if(ac){if(ac.h&&ac.h!==h){toast('Wrong password');return}}else{ac={id,name:n0||deriveName(m),email:m,prov:sprov,h,avatar:''};reg.push(ac);setReg(reg);isNew=true}
- save();const prev=SV.user?null:{...SV},ex=rd(KEY+':'+id);SV.user={id,name:ac.name,email:m,prov:sprov,avatar:ac.avatar||''};
- if(ex)applyData(ex);else applyData(prev||DEF());save();$('sign').classList.add('hide');menuStat();hud();renderSet();sfx.coin();toast(isNew?'Welcome, '+ac.name+'! Profile ready':'Welcome back, '+ac.name+'!')};
+const sha256hex=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sgShow=n=>{['sg1','sg2','sg3'].forEach((id,i)=>$(id).classList.toggle('hide',i+1!==n))};
+const setSg=(m,c)=>{const e=$('sgs');e.textContent=m;e.className=c||''};
+function openSign(p,em){if(p==='Instagram'){p='Email';em='';toast('Instagram sign-in is no longer available. Use your email')}
+ sprov=p;if(p==='Gmail'||p==='Facebook'){socialIn(p);return}
+ $('sgt').textContent='Sign in with Email';$('se').value=em||'';$('sn').value='';sgShow(1);$('sign').classList.remove('hide')}
+async function socialIn(p){const SL=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SocialLogin,cid=p==='Gmail'?SOC.google:SOC.facebook;
+ if(!SL||!cid){toast((p==='Gmail'?'Google':'Facebook')+' sign-in is not set up in this build yet. Use Email for now');return}
+ try{if(!socInit){const cfg={};if(SOC.google)cfg.google={webClientId:SOC.google};if(SOC.facebook)cfg.facebook={appId:SOC.facebook,clientToken:SOC.fbToken};await SL.initialize(cfg);socInit=true}
+  let em='',nm='',pic='';
+  if(p==='Gmail'){const r=await SL.login({provider:'google',options:{scopes:['email','profile']}}),pr=(r&&r.result&&r.result.profile)||(r&&r.profile)||{};em=pr.email||'';nm=pr.name||pr.givenName||'';pic=pr.imageUrl||pr.picture||pr.photoUrl||''}
+  else{await SL.login({provider:'facebook',options:{permissions:['email','public_profile']}});const g=await SL.providerSpecificCall({call:'facebook#getProfile',options:{fields:['id','name','email','picture.type(large)']}}),pr=(g&&g.profile)||{};em=pr.email||'';nm=pr.name||'';pic=(pr.picture&&pr.picture.data&&pr.picture.data.url)||''}
+  em=String(em).trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(em)){toast('That account did not share an email, so we cannot send a code. Use Email sign-in');return}
+  startVerify({prov:p,email:em,name:nm,avatar:pic})
+ }catch(e){const m=String((e&&e.message)||e||'');if(!/cancel/i.test(m))toast('Sign-in failed. Please try again')}}
+function boxes(){return[...$('vc').children]}
+function clearBoxes(){boxes().forEach(i=>{i.value='';i.classList.remove('bad')});$('vc').classList.remove('bad');setTimeout(()=>boxes()[0].focus(),60)}
+function startCool(n){clearInterval(vT);const b=$('sgr');b.disabled=true;let t=n;b.textContent='Resend in '+t+'s';vT=setInterval(()=>{t--;if(t<=0){clearInterval(vT);b.disabled=false;b.textContent='Resend code'}else b.textContent='Resend in '+t+'s'},1000)}
+async function startVerify(idn){vP=idn;VR=null;$('sgt').textContent='Verify your account';$('sgem').textContent=idn.email;sgShow(2);$('sign').classList.remove('hide');clearBoxes();setSg('','');await sendCodeNow()}
+async function sendCodeNow(){const k=KEY+':vs:'+vP.email;let sent=[];try{sent=JSON.parse(localStorage.getItem(k)||'[]').filter(t=>Date.now()-t<36e5)}catch(e){}
+ if(sent.length>=5){setSg('Too many codes requested. Please try again in a while.','bad');return false}
+ if(!MAIL.service||!MAIL.template||!MAIL.key){setSg('Email verification is not set up in this build yet.','bad');$('sgr').disabled=false;return false}
+ if(navigator.onLine===false){setSg('You are offline. Connect to the internet, then tap Resend.','bad');$('sgr').disabled=false;return false}
+ const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,'0');setSg('Sending your code…','');$('sgr').disabled=true;
+ try{const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:MAIL.service,template_id:MAIL.template,user_id:MAIL.key,template_params:{to_email:vP.email,to_name:vP.name||deriveName(vP.email),code,app:'Spider Crush',minutes:10}})});
+  if(!r.ok)throw new Error('send');
+  VR={h:await sha256hex(code+':'+vP.email),exp:Date.now()+6e5,tries:0};sent.push(Date.now());try{localStorage.setItem(k,JSON.stringify(sent))}catch(e){}
+  setSg('Code sent! Check your inbox and spam folder.','ok');startCool(30);clearBoxes();return true
+ }catch(e){setSg('Could not send the email. Check the address and your internet, then tap Resend.','bad');$('sgr').disabled=false;return false}}
+async function checkCode(){const v=boxes().map(i=>i.value).join('');if(v.length<6){setSg('Enter all 6 digits','bad');return}
+ if(!VR){setSg('Tap Resend to get a new code.','bad');return}
+ if(Date.now()>VR.exp){VR=null;setSg('That code has expired. Tap Resend.','bad');return}
+ VR.tries++;if(await sha256hex(v+':'+vP.email)===VR.h){const idn=vP;VR=null;clearInterval(vT);await finishSign(idn);return}
+ const left=5-VR.tries;if(left<=0){VR=null;setSg('Too many wrong tries. Tap Resend for a new code.','bad')}else setSg('Wrong code. '+left+' '+(left===1?'try':'tries')+' left.','bad');
+ $('vc').classList.add('bad');boxes().forEach(i=>i.classList.add('bad'));try{sfx.deny()}catch(e){}setTimeout(clearBoxes,450)}
+$('vc').addEventListener('input',e=>{const t=e.target,bx=boxes(),i=bx.indexOf(t);t.value=t.value.replace(/\D/g,'').slice(-1);t.classList.remove('bad');if(t.value&&bx[i+1])bx[i+1].focus();if(bx.every(b=>b.value))checkCode()});
+$('vc').addEventListener('keydown',e=>{const bx=boxes(),i=bx.indexOf(e.target);if(e.key==='Backspace'&&!e.target.value&&bx[i-1]){bx[i-1].value='';bx[i-1].focus()}else if(e.key==='ArrowLeft'&&bx[i-1])bx[i-1].focus();else if(e.key==='ArrowRight'&&bx[i+1])bx[i+1].focus()});
+$('vc').addEventListener('paste',e=>{e.preventDefault();const d=((e.clipboardData&&e.clipboardData.getData('text'))||'').replace(/\D/g,'').slice(0,6),bx=boxes();d.split('').forEach((c,j)=>{bx[j].value=c});if(d.length)bx[Math.min(5,d.length)].focus();if(d.length===6)checkCode()});
+$('sgv').onclick=checkCode;$('sgr').onclick=()=>{if(vP)sendCodeNow()};$('sgb').onclick=()=>{clearInterval(vT);VR=null;sgShow(1);$('sgt').textContent='Sign in with Email'};
+$('sgd').onclick=()=>$('sign').classList.add('hide');
+$('sgo').onclick=()=>{const m=$('se').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(m)){toast('Please enter a valid email');return}startVerify({prov:'Email',email:m,name:$('sn').value.trim(),avatar:''})};
+const toSmall=u=>new Promise(res=>{if(!u||u.startsWith('data:'))return res(u);const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=96;const q=c.getContext('2d'),m=Math.min(im.width,im.height);q.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,96,96);res(c.toDataURL('image/jpeg',.85))}catch(e){res(u)}};im.onerror=()=>res(u);im.src=u;setTimeout(()=>res(u),6000)});
+const gravatar=async em=>{try{const u='https://gravatar.com/avatar/'+await sha256hex(em.trim().toLowerCase())+'?s=200&d=404';return await new Promise(r=>{const im=new Image();im.onload=()=>r(u);im.onerror=()=>r('');im.src=u;setTimeout(()=>r(''),5000)})}catch(e){return''}};
+async function finishSign(idn){let av=idn.avatar||'';if(!av){av=await gravatar(idn.email)}av=await toSmall(av);
+ const id=idn.prov+':'+idn.email,reg=getReg();let ac=reg.find(z=>z.id===id),isNew=false;
+ if(!ac){ac={id,name:idn.name||deriveName(idn.email),email:idn.email,prov:idn.prov,h:'',avatar:''};reg.push(ac);isNew=true}
+ if(av)ac.avatar=av;setReg(reg);save();const prev=SV.user?null:{...SV},ex=rd(KEY+':'+id);SV.user={id,name:ac.name,email:idn.email,prov:idn.prov,avatar:ac.avatar||''};
+ if(ex)applyData(ex);else applyData(prev||DEF());save();menuStat();hud();renderSet();
+ $('okav').innerHTML=avHtml(SV.user);$('sgt').textContent='Verified';sgShow(3);try{sfx.win();confetti(stage.clientWidth/2,stage.clientHeight/3,60,1)}catch(e){}}
 function openBk(exp){$('bkt').textContent=exp?'Backup code':'Restore progress';const d={...SV};delete d.user;$('bkx').value=exp?btoa(unescape(encodeURIComponent(JSON.stringify({v:1,d})))):'';$('bkx').readOnly=!!exp;$('bkc').style.display=exp?'block':'none';$('bkr').style.display=exp?'none':'block';$('bkh').textContent=exp?'Copy this code and keep it safe. Paste it on any device to restore your progress.':'Paste your backup code above, then tap Restore.';$('bk').classList.remove('hide')}
 $('bkc').onclick=async()=>{const t=$('bkx');try{await navigator.clipboard.writeText(t.value);toast('Code copied')}catch(e){t.select();try{document.execCommand('copy');toast('Code copied')}catch(e2){toast('Select the code and copy it')}}};
 $('bkr').onclick=()=>{try{const j=JSON.parse(decodeURIComponent(escape(atob($('bkx').value.trim()))));if(!j||j.v!==1)throw 0;mergeData(j.d);save();$('bk').classList.add('hide');menuStat();hud();renderSet();toast('Progress restored')}catch(e){toast('That code is not valid')}};

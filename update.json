@@ -1,0 +1,12 @@
+{
+  "version": "1.1.0",
+  "build": 2,
+  "title": "Level ladder climb, speed stars, new sounds",
+  "notes": [
+    "After every win the level ladder climbs to your next level",
+    "Earn up to 3 stars by finishing fast",
+    "Animated ice and fire star bar",
+    "New louder sound effects"
+  ],
+  "url": "https://github.com/CHIBZTALE/Spider_Crush/releases/latest"
+}

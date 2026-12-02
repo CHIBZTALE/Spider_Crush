@@ -81,7 +81,12 @@ jobs:
             exit 0
           fi
           D=android/app/build/outputs/apk/debug
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/spidercrush.keystore"
+          CLEAN=$(printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]"')
+          echo "Key secret length: ${#CLEAN} characters (expected 3608)"
+          if [ "${#CLEAN}" -ne 3608 ] || ! printf '%s' "$CLEAN" | base64 -d > "$RUNNER_TEMP/spidercrush.keystore" 2>/dev/null; then
+            echo "::error::KEYSTORE_BASE64 is incomplete or has extra characters. It must be exactly 3608 characters and start with MIIK. Delete the secret and paste it again."
+            exit 1
+          fi
           APKSIGNER="$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner"
           "$APKSIGNER" sign --ks "$RUNNER_TEMP/spidercrush.keystore" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$D/app-signed.apk" "$D/app-debug.apk"
           "$APKSIGNER" verify --print-certs "$D/app-signed.apk"

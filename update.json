@@ -1,12 +1,12 @@
 {
-  "version": "1.2.0",
-  "build": 3,
-  "title": "Wave stars, real sign-in and a cleaner top bar",
+  "version": "1.3.0",
+  "build": 4,
+  "title": "Jungle world map, bosses, skins and missions",
   "notes": [
-    "Stars now come from waves: clear all 3 for 3 stars",
-    "Real sign-in with an emailed verification code",
-    "Your own profile picture shows in the top bar",
-    "Louder, richer sound effects"
+    "New jungle world map with a walking spider",
+    "Boss battles, tunnels, shield wheel and moving paths",
+    "Spider skins, achievements and daily missions",
+    "Bigger explosions and victory fireworks"
   ],
   "url": "https://github.com/CHIBZTALE/Spider_Crush/releases/latest"
 }

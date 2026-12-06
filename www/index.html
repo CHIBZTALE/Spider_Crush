@@ -245,6 +245,8 @@ input[type=text],input[type=email],input[type=password],textarea{font:inherit;fo
 .wfog{position:absolute;left:0;right:0;z-index:900;pointer-events:none;background:linear-gradient(rgba(235,245,255,0),rgba(235,245,255,.32),rgba(235,245,255,0))}
 .wbn{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:901;pointer-events:none;background:rgba(20,6,50,.8);border:2px solid #ffc94d;border-radius:99px;padding:calc(var(--wu)*4) calc(var(--wu)*16);font-size:calc(var(--wu)*13);font-weight:900;color:#fff2b0;white-space:nowrap;text-shadow:0 2px 0 #4a1190;box-shadow:0 3px 8px rgba(0,0,0,.5)}
 
+#wmspi{display:none!important}
+
 .hide{display:none!important}
 </style></head><body>
 <div id="stage"><div id="g"><div id="bgl"></div><canvas id="bgc" style="display:none;position:absolute;inset:0;width:100%;height:100%"></canvas><canvas id="deco" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><canvas id="c"></canvas>
@@ -291,7 +293,7 @@ const mkc=w=>{const c=document.createElement('canvas');c.width=c.height=w;return
 let ch=[],shots=[],parts=[],txts=[],fl=[];
 const S={state:'splash',tm:0,ls:0,adv:0,score:0,wave:1,spawned:0,total:0,cleared:0,ncol:4,v:30,combo:0,fz:0,slow:0,rw:0,shake:0,cur:null,nxt:null,aim:1.57,recoil:0,t:0,cd:0,cl:[],wait:0,pend:0,acc:0,exo:.3,eno:0,dying:0};
 const SV={user:null,coins:0,best:0,bw:1,lvl:1,plays:0,stars:{},set:{mus:.5,snd:.8,vib:1,aim:1,diff:1,gfx:0,shk:1,ntf:1},daily:'',streak:0,inv:{b:3,l:2,f:1,a:2},saved:0,st:{},ach:{},dm:{day:'',list:[],bonus:0},sk:{own:['classic'],eq:'classic'},wm:{}},KEY='spidercrush_v2';
-const APP_VER='1.4.0',APP_BUILD=5,UPD_URL='https://raw.githubusercontent.com/CHIBZTALE/Spider_Crush/main/update.json',STORE_URL='https://github.com/CHIBZTALE/Spider_Crush/releases/latest';
+const APP_VER='1.4.1',APP_BUILD=6,UPD_URL='https://raw.githubusercontent.com/CHIBZTALE/Spider_Crush/main/update.json',STORE_URL='https://github.com/CHIBZTALE/Spider_Crush/releases/latest';
 function rd(k){let v=null;try{v=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}if(v==null){try{v=JSON.parse(localStorage.getItem(k+':bak')||'null')}catch(e){}}return v}
 function wr(k,v){try{const j=JSON.stringify(v);localStorage.setItem(k,j);localStorage.setItem(k+':bak',j)}catch(e){}}
 function getReg(){return rd(KEY+':list')||[]}function setReg(a){wr(KEY+':list',a)}
@@ -497,7 +499,7 @@ function starHud(){const live=!!(S.lvlTotal&&(S.state==='play'||S.state==='pause
 
 
 /* ---- update info: what's new popup + update-available check (reads update.json from the repo) ---- */
-const NOTES=['🗺️ Brand new painted jungle world map: a new scene every 5 levels, with a walking spider','👑 Boss battles every 5 levels, plus tunnels, a spinning shield wheel and a moving path','🏛️ Each world is 5 levels and ends with a boss. Stone and web marbles and trickier chain patterns','🕷️ Your spider reacts to shots, power-ups, wins and losses. Collect 9 spider skins','🏆 Achievements, daily missions and world milestone rewards','💥 Bigger explosions, chain reactions and victory fireworks','💾 Stronger progress saving'];
+const NOTES=['🗺️ Brand new painted jungle world map: a new scene every 5 levels, with a walking spider','👑 Boss battles every 5 levels, plus tunnels and a moving path','🏛️ Each world is 5 levels and ends with a boss. Stone and web marbles and trickier chain patterns','🕷️ Your spider reacts to shots, power-ups, wins and losses. Collect 9 spider skins','🏆 Achievements, daily missions and world milestone rewards','💥 Bigger explosions, chain reactions and victory fireworks','💾 Stronger progress saving'];
 const newsHtml=a=>'<ul>'+a.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>';
 function showNews(){$('updt').textContent='What’s new · v'+APP_VER;$('updb').innerHTML=newsHtml(NOTES);$('updg').classList.add('hide');$('updo').textContent='Awesome!';S.updJ=null;$('upd').classList.remove('hide');try{sfx.upd()}catch(e){}}
 function showUpdate(j){S.updJ=j;$('updt').textContent='Update available · v'+esc(j.version||'');const n=Array.isArray(j.notes)&&j.notes.length?j.notes:[j.title||'A new version of Spider Crush is ready.'];$('updb').innerHTML=newsHtml(n);$('updg').classList.remove('hide');$('updo').textContent='Later';$('upd').classList.remove('hide');try{sfx.upd()}catch(e){}}
@@ -528,14 +530,14 @@ const wname=w=>WNAMES[(w-1)%6]+(w>6?' '+(Math.floor((w-1)/6)+1):'');
 const BOSSES=[
  {n:'Webweaver',col:'#ff5fb8',f:'hue-rotate(40deg) saturate(1.3)',atk:['web','web']},
  {n:'Stone Widow',col:'#b9b2c8',f:'grayscale(.75) brightness(.85) contrast(1.15)',atk:['stone','web']},
- {n:'Frost Queen',col:'#8fe6ff',f:'hue-rotate(150deg) brightness(1.25) saturate(1.1)',atk:['jam','stone']},
- {n:'Inferno Tarantula',col:'#ff7a2a',f:'hue-rotate(-75deg) saturate(1.9) brightness(1.1)',atk:['surge','jam']}];
+ {n:'Frost Queen',col:'#8fe6ff',f:'hue-rotate(150deg) brightness(1.25) saturate(1.1)',atk:['web','stone']},
+ {n:'Inferno Tarantula',col:'#ff7a2a',f:'hue-rotate(-75deg) saturate(1.9) brightness(1.1)',atk:['surge','web']}];
 const PATS=['pairs','zigzag','rainbow','trap'];
 function lvlCfg(l){const boss=isBoss(l);return{boss,bi:boss?(l/5-1)%4:-1,
  pst:l>=5?Math.min(.1,.015*(l-4)):0,pwb:l>=7?Math.min(.1,.012*(l-6)):0,
  pat:boss?'trap':(l<3?'random':PATS[(l-3)%4]),
  nt:l>=4?((l>=12||boss)?2:1):0,
- wheel:l>=6&&(l%3===0||boss),
+ wheel:false,
  tide:l>=4?{amp:Math.min(.5,.2+.02*l),per:Math.max(7,13-l*.2),rev:l>=8?16:0}:null}}
 function setupLevel(){const l=S.wave,c=lvlCfg(l);S.cfg=c;S.surge=0;S.tt=0;S.tun=[];S.wh=null;S.tide=c.tide;S.boss=null;S.flash=0;S.hs=0;S.lk=null;S.jam=0;S.pat=c.pat;
  if(c.nt>=1)S.tun.push({fa:.29,fb:.29+(l>=10?.055:.045)});if(c.nt>=2)S.tun.push({fa:.58,fb:.63});
@@ -786,9 +788,9 @@ const wmWorldAt=y=>{let b=wmWorlds[wmWorlds.length-1];for(const x of wmWorlds){i
 function wmTrail(){const e=wmIdx[Math.min(wmN,SV.bw)];if(!e||e<2)return'';const pp=wmPP.slice(0,e+1),d='M'+pp.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
  return'<defs><filter id="wbl"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="'+d+'" fill="none" stroke="rgba(255,215,90,.55)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" filter="url(#wbl)"/><path d="'+d+'" fill="none" stroke="#fff0a8" stroke-width="5" stroke-dasharray="0.1 13" stroke-linecap="round" opacity=".95"/>'}
 function wmNodes(n,pos,adv){let h='';for(let l=1;l<=n;l++){const p=pos[l],isF=adv&&l===adv.from,isT=adv&&l===adv.to,lock=l>SV.bw||isT,cur=adv?isF:l===SV.bw,st=isF?0:(SV.stars[l]||0),boss=isBoss(l),ms=l%WL===0,sel=!adv&&l===wmSel;
-  h+='<div class="wn'+(lock?' lock':l<SV.bw||isF?' done':'')+(cur?' cur':'')+(boss?' boss':'')+(sel?' sel':'')+'" id="wn'+l+'" data-lv="'+l+'" style="left:'+(p.x/4).toFixed(2)+'%;top:calc(var(--wu)*'+p.y.toFixed(1)+'px)"><div class="wst">'+[1,2,3].map(i=>'<u class="'+(i<=st?'on':'')+'"></u>').join('')+'</div><div class="wbtn"><span class="wnum">'+l+'</span></div>'+(lock?'<i class="wlk"></i>':'')+(boss?'<b class="wbd">👑</b>':'')+(ms&&!SV.wm[worldOf(l)]?'<b class="wch">🎁</b>':'')+'</div>'}
+  h+='<div class="wn'+(lock?' lock':l<SV.bw||isF?' done':'')+(cur?' cur':'')+(boss?' boss':'')+(sel?' sel':'')+'" id="wn'+l+'" data-lv="'+l+'" style="left:'+(p.x/4).toFixed(2)+'%;top:calc(var(--wu)*'+p.y.toFixed(1)+')"><div class="wst">'+[1,2,3].map(i=>'<u class="'+(i<=st?'on':'')+'"></u>').join('')+'</div><div class="wbtn"><span class="wnum">'+l+'</span></div>'+(lock?'<i class="wlk"></i>':'')+(boss?'<b class="wbd">👑</b>':'')+(ms&&!SV.wm[worldOf(l)]?'<b class="wch">🎁</b>':'')+'</div>'}
  return h}
-function wmSignPos(){const p=wmPos[wmSel];if(!p)return;const sg=$('wmsign'),left=p.x>170;sg.className=left?'l':'r';sg.querySelector('span').textContent=wmSel;sg.style.left=(p.x/4)+'%';sg.style.top='calc(var(--wu)*'+(p.y-4)+'px)'}
+function wmSignPos(){const p=wmPos[wmSel];if(!p)return;const sg=$('wmsign'),left=p.x>170;sg.className=left?'l':'r';sg.querySelector('span').textContent=wmSel;sg.style.left=(p.x/4)+'%';sg.style.top='calc(var(--wu)*'+(p.y-4)+')'}
 function wmMascot(){const c=$('wmspi');if(!c)return;const g=c.getContext('2d'),im=skinImg(),s=curSkin();g.clearRect(0,0,c.width,c.height);if(!im||!(im.naturalWidth||im.width))return;g.save();g.translate(c.width/2,c.height/2+8);g.scale(.74,.74);g.drawImage(im,-115,-112,240,240*((im.naturalHeight||im.height)/(im.naturalWidth||im.width)||.92));drawAcc(g,s.acc,1.5);g.restore()}
 function wmOpen(adv){const wm=$('wm');wm.classList.remove('hide');wmU=Math.max(.5,(wm.clientWidth||400)/WMW);wm.style.setProperty('--wu',wmU+'px');
  const nw=Math.max(3,Math.ceil((SV.bw+6)/WL)+(adv?1:0)),b=wmBuild(nw);wmN=nw*WL;wmPos=b.pos;wmPP=b.pp;wmIdx=b.idx;wmH=b.H;wmWorlds=b.worlds;if(!adv)wmSel=Math.max(1,Math.min(SV.bw,SV.lvl||1));

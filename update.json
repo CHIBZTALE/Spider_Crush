@@ -1,11 +1,11 @@
 {
-  "version": "1.4.1",
-  "build": 6,
-  "title": "Level buttons fixed, nothing blocks your shots",
+  "version": "1.5.0",
+  "build": 7,
+  "title": "Premium painted level buttons",
   "notes": [
-    "Level buttons now sit on the map path",
-    "Removed the shield wheel and cannon freeze",
-    "Removed the big spider from the level map"
+    "New painted level buttons, stars, padlocks and signpost",
+    "Gold glowing current level and red boss levels",
+    "Level buttons sit on the map path"
   ],
   "url": "https://github.com/CHIBZTALE/Spider_Crush/releases/latest"
 }

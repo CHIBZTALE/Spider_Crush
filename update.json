@@ -1,11 +1,11 @@
 {
-  "version": "1.4.0",
-  "build": 5,
-  "title": "New painted jungle world map",
+  "version": "1.4.1",
+  "build": 6,
+  "title": "Level buttons fixed, nothing blocks your shots",
   "notes": [
-    "Brand new painted world map: a new scene every 5 levels",
-    "Each world ends with a boss and a reward chest",
-    "Spider walks along the path to your next level"
+    "Level buttons now sit on the map path",
+    "Removed the shield wheel and cannon freeze",
+    "Removed the big spider from the level map"
   ],
   "url": "https://github.com/CHIBZTALE/Spider_Crush/releases/latest"
 }

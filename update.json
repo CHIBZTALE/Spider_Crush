@@ -1,12 +1,11 @@
 {
-  "version": "1.3.0",
-  "build": 4,
-  "title": "Jungle world map, bosses, skins and missions",
+  "version": "1.4.0",
+  "build": 5,
+  "title": "New painted jungle world map",
   "notes": [
-    "New jungle world map with a walking spider",
-    "Boss battles, tunnels, shield wheel and moving paths",
-    "Spider skins, achievements and daily missions",
-    "Bigger explosions and victory fireworks"
+    "Brand new painted world map: a new scene every 5 levels",
+    "Each world ends with a boss and a reward chest",
+    "Spider walks along the path to your next level"
   ],
   "url": "https://github.com/CHIBZTALE/Spider_Crush/releases/latest"
 }
